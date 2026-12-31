@@ -1454,7 +1454,7 @@ const LUOGHI=[{k:'paese',m:'barrio',x:240,y:637,h:24,n:'La Esperanza'},{k:'eliop
  {k:'pista',x:500,y:154,h:24,n:'Pista El Coyote',b:'Una pista nel deserto che sulle carte civili non c’è.'},{k:'raffineria',x:145,y:301,h:23,n:'Punta Negra',b:'Una raffineria: serbatoi, tubi e un pontile sorvegliato giorno e notte.'},
  {k:'stazione',x:350,y:269,h:23,n:'Est. Cruz Blanca',b:'Il treno merci si ferma dieci minuti più del dovuto.'},{k:'miniera',x:590,y:326,h:23,n:'Mina Sta. Bárbara',b:'Chiusa da anni, ma i camion salgono ancora.'},
  {k:'rancho',x:560,y:531,h:23,n:'Rancho El Mezquite',b:'Un allevamento senza animali, in fondo alla valle.'},{k:'missione',x:430,y:670,h:23,n:'Misión San Isidro',b:'Il prete non parla. Qualcuno gli ha detto di non farlo.'},
- {k:'caserma',x:260,y:719,h:23,n:'Cuartel Las Palmas',b:'La caserma dei federali. Non tutti stanno dalla stessa parte.'},{k:'villa',x:160,y:858,h:23,n:'Villa Gomez',b:'La casa sul mare di chi comanda.'},
+ {k:'caserma',x:260,y:719,h:23,n:'Cuartel Las Palmas',b:'La caserma dei federali. Non tutti stanno dalla stessa parte.'},{k:'villa',x:160,y:858,h:23,n:'Villa Gutiérrez',b:'La casa sul mare di chi comanda.'},
  {k:'citta',x:230,y:154,h:56,n:'Ciudad Dos Ríos',b:'La città più grande dello stato. Troppi occhi e troppe strade.'}];
 /* il quadrante della carta e il suo settore, come sulla quadrettatura */
 const quadro=l=>{const x=l.x*2,y=l.y*2;return'ABCDEFGH'[x/180|0]+((y/180|0)+1)+'-'+(1+(x%180>=90?1:0)+(y%180>=90?2:0))};
@@ -1660,6 +1660,6 @@ sfondi({f:'mv',s:'mw',b:'bordo-b'}).then(l=>{posaSfondi(l);return Promise.all(NA
 </script>
 <script>
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
-{const mia='90d5ace7f4',guarda=()=>{if(document.hidden)return;fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():mia).then(v=>{if(v.trim()!=mia&&!document.getElementById('base').hidden)location.reload()}).catch(()=>{})};addEventListener('visibilitychange',guarda);setInterval(guarda,60000)}
+{const mia='fc2ab2ca91',guarda=()=>{if(document.hidden)return;fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():mia).then(v=>{if(v.trim()!=mia&&!document.getElementById('base').hidden)location.reload()}).catch(()=>{})};addEventListener('visibilitychange',guarda);setInterval(guarda,60000)}
 </script></body>
 </html>
