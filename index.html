@@ -1651,7 +1651,7 @@ const LUOGHI=[{k:'paese',m:'barrio',x:240,y:637,h:24,n:'La Esperanza'},{k:'eliop
 const quadro=l=>{const x=l.x*2,y=l.y*2;return'ABCDEFGH'[x/180|0]+((y/180|0)+1)+'-'+(1+(x%180>=90?1:0)+(y%180>=90?2:0))};
 let scelto=null,ZM=2;const misuraMondo=()=>{$('mm').className=ZM==1?'p':'';$('mv2').textContent=ZM==1?'Vicino':'Lontano';for(const l of LUOGHI){l.e.style.left=l.x*ZM+'px';l.e.style.top=(l.y-l.h)*ZM+'px';l.e.firstChild.style.height=l.h*2*ZM+'px'}misuraSegni()};
 /* prima La Esperanza, poi La Herradura; il resto della carta si apre dopo */
-const fatta=m=>{const f=CAMPA.fatte[m];return!!f&&f[0]+f[1]>0},prossima=()=>!fatta('barrio')?'barrio':!fatta('elio')?'elio':null,aperta=m=>m=='barrio'||fatta('barrio')&&(m=='elio'||fatta('elio'))&&(m!='valico'||fatta('pista'))&&(m!='pista'||fatta('porto')||fatta('pista')||PROVA_),nudiM=m=>m=='elio'||m=='barrio'&&!fatta('elio');
+const fatta=m=>{const f=CAMPA.fatte[m];return!!f&&f[0]+f[1]>0},prossima=()=>!fatta('barrio')?'barrio':!fatta('elio')?'elio':null,aperta=m=>m=='barrio'||m=='valico'||fatta('barrio')&&(m=='elio'||fatta('elio'))&&(m!='valico'||fatta('pista'))&&(m!='pista'||fatta('porto')||fatta('pista')||PROVA_),nudiM=m=>m=='elio'||m=='barrio'&&!fatta('elio');
 /* ---------- la carta si riempie: ogni luogo compare quando la squadra ne trova le prove ---------- */
 /* finché Francesco non ha provato El Coyote si apre già dopo La Herradura. Poi: PROVA_=false */
 const PROVA_=false,INIZIO_=['paese','porto','valico'];
@@ -1921,6 +1921,6 @@ sfondi({f:'mv',s:'mw',b:'bordo-b'}).then(l=>{posaSfondi(l);return Promise.all(NA
 </script>
 <script>
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
-{const mia='cabf1ce561',guarda=()=>{if(document.hidden)return;fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():mia).then(v=>{if(v.trim()!=mia&&!document.getElementById('base').hidden)location.reload()}).catch(()=>{})};addEventListener('visibilitychange',guarda);setInterval(guarda,60000)}
+{const mia='2e30c02971',guarda=()=>{if(document.hidden)return;fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():mia).then(v=>{if(v.trim()!=mia&&!document.getElementById('base').hidden)location.reload()}).catch(()=>{})};addEventListener('visibilitychange',guarda);setInterval(guarda,60000)}
 </script></body>
 </html>
