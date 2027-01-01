@@ -467,7 +467,7 @@ function reclute(en){let l=en.filter((e,i)=>![2,5,8,10,13,17].includes(i));if(NT
 function arruola(en){const N=en.length,q=v=>Math.floor(v)+(Math.random()<v%1?1:0),lm=q(N*.1),sh=Math.round(N*.2)-lm,ar=Math.round(N*.2),left=new Set(en.keys()),got=(n,k,pref)=>{for(let i=0;i<n;i++){const a=pref.filter(x=>left.has(x)),x=uno(a.length?a:[...left]);left.delete(x);rango(en[x],typeof k=='string'?k:k(i))}};
  got(lm,'lmg',[9,10,1]);got(sh,'shg',[3,6,7,8,11,12,13]);got(ar,i=>i%2?'ak':'m16',[0,2,4,5,10,14]);const r=left.size,np=q(r/2);got(np,'pis',[...left]);got(r-np,'mit',[...left])}
 /* taratura: mira, danno e cadenza delle guardie; prontezza e cadenza della squadra */
-const TUNE={acc:.56,dmg:1,cd:.95,react:.35,slow:1.15};window.fangoTune=TUNE;
+const TUNE={acc:.49,dmg:1,cd:1.02,react:.35,slow:1.15};window.fangoTune=TUNE;
 const SKILL={supp:{n:'Fuoco di soppressione',d:'Raffiche continue in un settore. Inchioda i nemici, ma si sente lontano.'},
  ap:{n:'Colpo perforante',d:'Attraversa ripari, porte chiuse e più nemici in fila. Non i muri.',use:true,sf:.02,len:230},
  flash:{n:'Flashbang',d:'Acceca chi è nella stanza per 4 secondi.',use:true,pt:true,rng:95,rad:42},
@@ -488,7 +488,7 @@ function fasci(){FAS.fill(0);if(S.night&&(S.elio||S.pista))ELIO_.pozza(FAS);if(S
 function fasciVisti(){FV.fill(0);let q_=0;if(!S.night)return 0;if((S.elio||S.pista)&&ELIO_.faroAcceso()){ELIO_.pozza(FV,37);q_=1}for(const e of [...S.en,...S.ops])if(torcia(e)){let v=e.op||e.seen;for(let i=-1;i<2&&!v;i++)for(let d=10;d<TL&&!v;d+=5){const x=e.x+Math.cos(e.dir+i*TA*.8)*d,y=e.y+Math.sin(e.dir+i*TA*.8)*d,k=(y/C|0)*GW+(x/C|0);if(x<0||y<0||x>=GW*C||y>=GH*C)break;if(FAS[k]&&VIS[k])v=true;if(!sight(G[k]))break}if(v){fascio(FV,e);q_=1}}return q_}
 /* chi non ha il visore al buio vede poco; chi è in luce, o ha appena sparato senza silenziatore, si vede da lontano */
 const abb=o=>S.night&&o.nv==1&&chiaro(o.x,o.y);
-const vista_=(o,x,y)=>abb(o)?Math.min(o.see,50):!S.night||o.nv||chiaro(x,y)?o.see:Math.min(o.see,BUIO),buio=(o,e)=>S.night&&!chiaro(o.x,o.y)&&!(o.vampa>S.t)?(e.state=='combat'?.66:o.op?.7:.56):1;
+const vista_=(o,x,y)=>abb(o)?Math.min(o.see,50):!S.night||o.nv||chiaro(x,y)?o.see:Math.min(o.see,BUIO),buio=(o,e)=>S.night&&!chiaro(o.x,o.y)&&!(o.vampa>S.t)?(e.state=='combat'?.62:o.op?.66:.52):1;
 const inView=(o,x,y)=>{const d=Math.hypot(x-o.x,y-o.y);return d<26||d<vista_(o,x,y)&&Math.abs(adiff(Math.atan2(y-o.y,x-o.x),o.dir))<o.fov};
 const canHit=(o,e)=>dist(o,e)<=o.range&&los(o.x,o.y,e.x,e.y);
 const hard=(x,y)=>MAT[(y/C|0)*GW+(x/C|0)]==1;
@@ -610,13 +610,13 @@ const CLS={
  shot:{c:'Fucile a pompa',eff:35,range:75,rate:1.3,burst:1,pause:1.3,kick:.9,dmg:14,acc:.9,pel:9,cone:.2},
  pist:{c:'Pistola',eff:45,range:80,rate:.8,burst:1,pause:.8,kick:.04,dmg:24,acc:.8}};
 const WEAP={
- rem:{k:'bolt',n:'Remington 700',d:'Fucile di precisione. Un colpo, un uomo, da lontano. Lentissimo, cono visivo stretto. Sempre silenziato',see:215,fov:.6,noise:60,sp:1,raro:true},
- ebr:{k:'dmr',n:'M14 EBR',gc:'e',d:'Tiratore scelto. Semiautomatico: colpi pesanti e ravvicinati, poco rinculo, gittata medio-lunga. Sempre silenziato',see:185,fov:.78,noise:58,sp:1},
- m4:{k:'ar',n:'M4',d:'Fucile d’assalto. Raffiche brevi, equilibrato alla media distanza',see:155,fov:.95,noise:56,sp:1},
+ rem:{k:'bolt',n:'Remington 700',d:'Fucile di precisione. Un colpo, un uomo, da lontano. Lentissimo, cono visivo stretto. Sempre silenziato',see:215,fov:.6,noise:44,sp:1,raro:true},
+ ebr:{k:'dmr',n:'M14 EBR',gc:'e',d:'Tiratore scelto. Semiautomatico: colpi pesanti e ravvicinati, poco rinculo, gittata medio-lunga. Sempre silenziato',see:185,fov:.78,noise:50,sp:1},
+ m4:{k:'ar',n:'M4',d:'Fucile d’assalto. Raffiche brevi, equilibrato alla media distanza',see:155,fov:.95,noise:50,sp:1},
  sig:{k:'ar',n:'SIG MCX',gc:'s',d:'Fucile d’assalto corto. Più danno e più agile dell’MK18, ma meno gittata e senza silenziatore',see:155,fov:.95,noise:95,sp:1.05,dmg:27,eff:95,range:150},
- mp7:{k:'smg',n:'MP7',d:'Mitra. Raffica rapida con poco rinculo, danno per colpo basso. Gittata medio-corta. Sempre silenziato',see:155,fov:.95,noise:34,sp:1.08},
+ mp7:{k:'smg',n:'MP7',d:'Mitra. Raffica rapida con poco rinculo, danno per colpo basso. Gittata medio-corta. Sempre silenziato',see:155,fov:.95,noise:26,sp:1.08},
  pump:{k:'shot',n:'Fucile a pompa',d:'Rosa di pallini a cono: devastante da vicino, inutile da lontano. Lento e mai silenziato',see:155,fov:.95,noise:130,sp:1},
- mk18:{k:'ar',n:'MK18',d:'Fucile d’assalto a canna corta. Preciso, maneggevole e sempre silenziato',see:155,fov:.95,noise:50,sp:1.04,dmg:26,eff:105,range:155,acc:.76,raro:true},
+ mk18:{k:'ar',n:'MK18',d:'Fucile d’assalto a canna corta. Preciso, maneggevole e sempre silenziato',see:155,fov:.95,noise:42,sp:1.04,dmg:26,eff:105,range:155,acc:.76,raro:true},
  spas:{k:'shot',n:'SPAS-12',d:'Fucile a pompa semiautomatico: spara a cadenza media senza ricaricare a ogni colpo. Mai silenziato',see:155,fov:.95,noise:130,sp:.97,rate:.6,pause:.6,kick:.5,raro:true},
  m249:{k:'lmg',n:'M249',d:'Mitragliatrice. Raffiche lunghe e fitte, nastro da 150 per la soppressione. Mai silenziata: si sente in tutto il barrio',see:155,fov:.95,noise:130,sp:.93,belt:150,rate:.1,burst:10,dmg:25},
  mk48:{k:'lmg',n:'Mk 48',d:'Mitragliatrice. Raffiche lunghe e pesanti, il rinculo le allarga. Soppressione con nastro da 100',see:155,fov:.95,noise:110,sp:.92,belt:100},
@@ -678,29 +678,18 @@ function gear(dt){for(const n of S.nades){n.t+=dt;if(n.t<(n.miccia||n.f+({flash:
  S.nades=S.nades.filter(n=>!n.done);for(const q of S.smoke){q.t-=dt;q.r=q.t<2?Math.max(1,16*q.t):Math.min(32,q.r+26*dt)}S.smoke=S.smoke.filter(q=>q.t>0);
  for(const q of S.pops)q.t-=dt;S.pops=S.pops.filter(q=>q.t>0);
  for(const d of DOORS)if(d.fuse>0&&(d.fuse-=dt)<=0&&d.charge)blast(d)}
-/* ---------- equilibrio: il colpo perfetto si prepara, e chi manca all'appello viene cercato ---------- */
-/* secondi fermi col bersaglio in mira prima del colpo sicuro, e pausa dopo averlo sparato */
-const MIRA_={pist:[.7,.8],smg:[.8,1.2],ar:[1.1,1.8],shot:[.8,1.6],lmg:[1.5,2.4],dmr:[1.5,3.2],bolt:[2,4]};
-/* il colpo è certo entro la gittata utile; sulle piastre, da lontano, solo con un fucile di precisione */
-const piastre_=(o,e)=>e.arm<1&&o.wp.k!='dmr'&&o.wp.k!='bolt'&&dist(o,e)>80,
- certo_=(o,e)=>dist(o,e)<=o.wp.eff&&!piastre_(o,e),
- coppie_=()=>live().filter(o=>o.mark&&o.mark.hp>0&&o.mark.seen&&canHit(o,o.mark)),
- pronto_=o=>!o.path.length&&!(o.ris>0)&&(o.mira||0)>=MIRA_[o.wp.k][0];
-function mire(dt){for(const o of S.ops){o.ris=Math.max(0,(o.ris||0)-dt);const e=o.mark;if(o.dead||o.down||o.path.length||!e||e.hp<=0||!e.seen||o.miraQ!=e||!canHit(o,e)){o.mira=0;o.miraQ=e||null}else o.mira=(o.mira||0)+dt}
- if(!S.syn)return;S.syn-=dt;const l=coppie_();if(!l.length){S.syn=0;S.msg='Nessuno ha più il bersaglio in mira';S.msgT=3;return}
- if(l.every(pronto_)){S.syn=0;fuoco_(l)}else if(S.syn<=0){S.syn=0;const p=l.filter(pronto_);if(p.length)fuoco_(p);else{S.msg='Mira persa: fermate chi deve sparare';S.msgT=3}}}
-function fuoco_(l){S.synced=true;const c=l.map(o=>[o,o.mark,o.mark.state]);for(const [o,e,st] of c){const d=dist(o,e);if(st=='combat')shoot(o,e,prot(e,o)<1&&Math.random()<.8&&certo_(o,e));else shoot(o,e,d>o.wp.eff?false:piastre_(o,e)?2:true);o.cd=Math.max(.6,o.wp.pause);o.ris=MIRA_[o.wp.k][1];o.mira=0;o.mark=null}}
+/* ---------- equilibrio: chi manca all'appello viene cercato, il generatore mette in allerta ---------- */
 /* chi non risponde alla radio viene cercato al suo posto. Senza radio, nessuno se ne accorge */
-function appello(dt){if(S.tut||S.dep&&S.dep.rad&&S.dep.rad.off)return;S.app=(S.app??20)-dt;if(S.app>0)return;S.app=5;const T_=S.leg||nudiM(missId())?65:38;
+function appello(dt){if(S.tut||S.dep&&S.dep.rad&&S.dep.rad.off)return;S.app=(S.app??20)-dt;if(S.app>0)return;S.app=5;const T_=S.leg||nudiM(missId())?100:65;
  const m=S.en.find(e=>e.hp<=0&&!e.found&&!e.pol&&!e.sag&&!e.chi_&&e.tm!=null&&S.t-e.tm>T_&&e.home);if(!m)return;
- const l=S.en.filter(e=>e.hp>0&&e.state=='calm'&&!e.pol&&!e.sag&&!e.gua&&!(e.stun>0)&&dist(e,m.home)<380&&(e.y>=MR)==(m.home.y>=MR)).sort((a,b)=>dist(a,m.home)-dist(b,m.home));for(const e of l.slice(0,4)){const r=route(e,m.home.x,m.home.y);if(!r.length&&dist(e,m.home)>12)continue;m.chi_=true;S.app=16;manda(e,m.home,r);if(!S.appv){S.appv=true;S.msg='Uno di loro non risponde alla radio: mandano qualcuno a vedere';S.msgT=6}return}m.chi_=true}
+ const l=S.en.filter(e=>e.hp>0&&e.state=='calm'&&!e.pol&&!e.sag&&!e.gua&&!(e.stun>0)&&dist(e,m.home)<380&&(e.y>=MR)==(m.home.y>=MR)).sort((a,b)=>dist(a,m.home)-dist(b,m.home));for(const e of l.slice(0,4)){const r=route(e,m.home.x,m.home.y);if(!r.length&&dist(e,m.home)>12)continue;m.chi_=true;S.app=30;manda(e,m.home,r);if(!S.appv){S.appv=true;S.msg='Uno di loro non risponde alla radio: mandano qualcuno a vedere';S.msgT=6}return}m.chi_=true}
 function manda(e,p,r){e.state='check';e.last={x:p.x,y:p.y};e.lost=0;e.srch=3;e.m=Math.max(e.m,.35);e.path=r||route(e,p.x,p.y)}
 /* generatore spento: buio ovunque, due uomini vanno subito a vedere, e tutti tendono l'orecchio */
 function geneGiu(g,o){S.teso=true;if(S.night)buioTotale();let n=0;const l=S.en.filter(e=>e.hp>0&&e.state=='calm'&&!e.pol&&!e.gua&&!e.sag&&!(e.stun>0)&&e.y<MR).sort((a,b)=>dist(a,g)-dist(b,g));for(const e of l){if(n>1)break;const r=route(e,g.x,g.y);if(!r.length)continue;manda(e,g,r);n++}
  S.msg=o.n+' ha spento il generatore'+(S.night?': buio ovunque, anche negli edifici':'')+(n>1?'. Due uomini vengono a controllare, e gli altri tendono l’orecchio':n?'. Un uomo viene a controllare, e gli altri tendono l’orecchio':'. Ora tendono tutti l’orecchio');S.msgT=7}
 /* al massimo un pezzo raro per missione, tra corpi e casse */
 function unRaro(e){if(!e.loot)return;if(S.rari||S.bag.length||casse_().some(k=>k.id))e.loot=null;else S.rari=1}
-function testimoni(t,dir){if(t.sag)return;const u=S.ult&&S.t-S.ult.t<.4?S.ult:{x:t.x-Math.cos(dir||0)*40,y:t.y-Math.sin(dir||0)*40};for(const e of S.en){if(e==t||e.hp<=0||e.sag||e.pol||e.te||e.state=='combat'||e.stun>0||e.sorp>0)continue;const d=dist(e,t),buio_=S.night&&!chiaro(t.x,t.y);if(d<36&&heard(e,t)<36&&e.state=='calm'&&!los(e.x,e.y,t.x,t.y)){e.state='check';e.last={x:t.x,y:t.y};e.lost=0;e.srch=2;e.path=legit(e,t)?route(e,t.x,t.y):[];continue}if(d>(buio_?105:135)||!los(e.x,e.y,t.x,t.y))continue;const a=Math.abs(adiff(Math.atan2(t.y-e.y,t.x-e.x),e.dir));if(a>1.15&&d>60)continue;e.te={x:t.x,y:t.y,sx:u.x,sy:u.y,c:t,t:(a<=1.15?.45:.45+d/60)*(e.gua?.5:1)};if(e.state=='calm'){e.state='check';e.last={x:t.x,y:t.y};e.lost=0;e.srch=2}}}
+function testimoni(t,dir){if(t.sag)return;const u=S.ult&&S.t-S.ult.t<.4?S.ult:{x:t.x-Math.cos(dir||0)*40,y:t.y-Math.sin(dir||0)*40};for(const e of S.en){if(e==t||e.hp<=0||e.sag||e.pol||e.te||e.state=='combat'||e.stun>0||e.sorp>0)continue;const d=dist(e,t),buio_=S.night&&!chiaro(t.x,t.y);if(d<24&&heard(e,t)<24&&e.state=='calm'&&!los(e.x,e.y,t.x,t.y)){e.state='check';e.last={x:t.x,y:t.y};e.lost=0;e.srch=2;e.path=legit(e,t)?route(e,t.x,t.y):[];continue}if(d>(buio_?92:135)||!los(e.x,e.y,t.x,t.y))continue;const a=Math.abs(adiff(Math.atan2(t.y-e.y,t.x-e.x),e.dir));if(a>1.15&&d>60)continue;e.te={x:t.x,y:t.y,sx:u.x,sy:u.y,c:t,t:(a<=1.15?.45:.45+d/60)*(e.gua?.5:1)};if(e.state=='calm'){e.state='check';e.last={x:t.x,y:t.y};e.lost=0;e.srch=2}}}
 function kill(t,dir){if(t.civ){S.kills+=t.vd?1:0;mortoCiv(t,dir);return}S.kills++;t.tm=S.t;unRaro(t);tasche(t);testimoni(t,dir);if(t.pol)queueMicrotask(()=>mortoPol(t));t.dieDir=dir;t.found=!!t.sag;t.radio=-1;for(const o of S.ops)if(o.mark==t)o.mark=null;if(t.boss)mortoBoss(t)}
 const reach=(w,d)=>d<=w.eff?1-.25*d/w.eff:d>w.range?0:.75-.55*(d-w.eff)/(w.range-w.eff);
 /* il boss regge il primo colpo mortale: esecuzioni, granate, cariche e perforanti lo feriscono e basta */
@@ -716,7 +705,7 @@ function shoot(a,t,sure,n=0,quiet){if(a.op)S.ult={x:a.x,y:a.y,n:a.noise,t:S.t};c
  else{const c=sure||n?0:prot(t,a),aim=sure||Math.random()<p,hit=aim&&Math.random()>=c,j=hit?1:9;let v=t;
   if(n){v=(a.op?S.en.filter(e=>e.hp>0):live()).find(e=>dist(e,t)<8)}
   if(!hit&&c==1){const k=Math.max(0,d-9)/d;fx(a.x+(t.x-a.x)*k+(Math.random()-.5)*5,a.y+(t.y-a.y)*k+(Math.random()-.5)*5);if(t.dn>0)t.dn=Math.min(1.4,t.dn+.1)}else fx(t.x+(Math.random()-.5)*j,t.y+(Math.random()-.5)*j);
-  if(hit&&v)hurt(v,sure===2?dm()*1.6:sure?999:dm(),a);vaganti(a,t,hit&&v,dm,sure)}
+  if(hit&&v)hurt(v,sure?999:dm(),a);vaganti(a,t,hit&&v,dm,sure)}
  boom(a.op||a.arm<1?.13:.24,a.op?900:2600,w.burst>1?.09:.2);
  if(t.op)t.react={x:a.x,y:a.y,t:2};if(quiet)return;
  if(a.op){if(a.noise>60)a.vampa=S.t+1.2;noise(a.x,a.y,a.noise)}else noise(a.x,a.y,170,true,t.x,t.y)}
@@ -742,7 +731,7 @@ function suppress(o,dt){if(o.path.length){o.supp=null;return}
   o.belt--;S.fx.push({t:.06,x0:o.x+ca*11,y0:o.y+sa*11,x1:o.x+ca*d,y1:o.y+sa*d,op:true});boom(.2,1500,.09);
   if(h)hurt(h,o.wp.dmg*.6,{x:o.x,y:o.y,dir:a})}
  if(o.belt<=0){o.load=4;S.msg=o.n+' cambia il nastro'}}
-function step(dt){S.t+=dt;fasci();gear(dt);mire(dt);appello(dt);
+function step(dt){S.t+=dt;fasci();gear(dt);appello(dt);
  const L=live();
  for(const k of casse_())if(k.id){if(!k.vista&&L.some(o=>inside(k.b,o.x,o.y)&&inView(o,k.x,k.y))){k.vista=true;S.msg='Una cassa d’armi: ferma un operatore lì accanto per aprirla';S.msgT=5}const o=L.find(o=>!o.path.length&&!o.task&&dist(o,k)<18&&los(o.x,o.y,k.x,k.y,true));if(o){k.t+=dt;if(k.t>2){S.bag.push(k.id);scoperta(k.x,k.y,TESORO[k.id].n,k.id);S.msg='Nella cassa: '+TESORO[k.id].n+(S.tut?'. Questa resta al campo':'. È vostro se tornate '+mezzo_());S.msgT=5;k.id=null}}else k.t=0}
  if(S.over)return;
@@ -1260,7 +1249,7 @@ function ui(){visore();uiPiani();$('lez').hidden=!(S.tut&&started);
  $('drone').classList.toggle('on',S.aim||S.dr.on);set($('drone'),S.aim?'Tocca dove':S.dr.on?(S.dr.back?'Rientra ':'Drone ')+Math.ceil(S.dr.bat):S.dr.bat<S.dr.max?'Carica '+Math.floor(S.dr.bat):'Drone');const bp=S.dr.bat/S.dr.max*100;$('drone').style.backgroundImage=bp<100?`linear-gradient(90deg,#e0b74066 ${bp}%,transparent ${bp}%)`:'none';
  for(const c of CODES){const [n,k]=codeStat(c),b=$('code'+c);b.hidden=!n||S.over;b.classList.toggle('on',k>0);set(b,`${c} ${k}/${n}`)}
  $('undo').hidden=S.over||!started||!(live().some(busy)||S.undo.some(u=>u.t==S.t)||S.skill||S.aim||S.lookMode);
- if($('play')._p!==S.paused){$('play')._p=S.paused;$('play').setAttribute('aria-label',S.paused?'Esegui':'Pausa');$('play').innerHTML='<svg width="30" height="30" viewBox="0 0 10 10" fill="currentColor" shape-rendering="crispEdges"><path d="'+(S.paused?'M2 0h2v1h2v1h1v1h1v1h1v2H8v1H7v1H6v1H4v1H2z':'M1 1h3v8H1zM6 1h3v8H6z')+'"/></svg>'}$('stage').classList.toggle('fermo',S.paused);$('sync').hidden=!n;$('sync').disabled=!k;{const r_=coppie_().filter(o=>!certo_(o,o.mark)).length;set($('sync'),S.syn>0?'Prendono la mira…':n?`Sincrono ${k}/${n}`+(r_?` (${r_} a rischio)`:''):'Fuoco sincrono')}
+ if($('play')._p!==S.paused){$('play')._p=S.paused;$('play').setAttribute('aria-label',S.paused?'Esegui':'Pausa');$('play').innerHTML='<svg width="30" height="30" viewBox="0 0 10 10" fill="currentColor" shape-rendering="crispEdges"><path d="'+(S.paused?'M2 0h2v1h2v1h1v1h1v1h1v2H8v1H7v1H6v1H4v1H2z':'M1 1h3v8H1zM6 1h3v8H6z')+'"/></svg>'}$('stage').classList.toggle('fermo',S.paused);$('sync').hidden=!n;$('sync').disabled=!k;set($('sync'),n?`Sincrono ${k}/${n}`:'Fuoco sincrono');
  let h=S.msgT>0?S.msg:S.skill?(SKILL[S.skill.k].pt?'Tocca dove lanciare, o trascina per aggiustare':'Trascina sulla mappa per puntare la direzione di fuoco'):S.lookMode?'Tocca dove guardare. Tocca l’operatore per annullare lo sguardo':S.aim?'Tocca il punto da sorvolare':'';if(!h&&started&&!S.tut){const sg=(!S.moved?'Tocca il terreno per dare una rotta, poi premi ▶':s.length==1&&!S.drew?'Trascina '+(TOCCO?'il dito':'il mouse')+' da '+s[0].n+' per disegnare il percorso':S.drew&&!S.looked?(TOCCO?'Tieni premuto sul percorso e trascina per orientare lo sguardo':'Clic destro su un punto: chi è selezionato guarda lì'):s.length==1&&s[0].skills.length&&!S.menud?'Tieni premuto sul nome di '+s[0].n+' per aprire le skill':!S.doored&&live().some(o=>DOORS.some(d=>!d.open&&dist(o,d)<70))?'Tocca una porta per scegliere come entrare':S.coded&&!S.gone&&live().some(o=>o.wait)?'In posizione: premi il codice per dare il via':S.doored&&!S.coded&&s.length==1&&s[0].path.length?(TOCCO?'Tieni premuto':'Clic destro su')+' un punto del percorso per farlo aspettare un via':n&&k==n?'Linea di tiro pronta: premi Fuoco sincrono':n?'Avvicinati finché il mirino diventa giallo':!S.dr.used?'Dal menù ··· puoi mandare il drone a vedere le guardie all’aperto':!S.synced&&S.en.some(e=>e.seen&&e.hp>0)?'Tocca un nemico per assegnarlo a un operatore':'');if(sg&&sg!=aiuto.k&&!visti.has(sg)){visti.add(sg);aiuto={k:sg,t:performance.now()+5500};try{localStorage.setItem('vicolo_aiuti',JSON.stringify([...visti]))}catch(_){}}if(performance.now()<aiuto.t)h=aiuto.k}if(h)set($('hint'),h);$('hint').classList.toggle('on',!!h);if(!$('mis').hidden)scheda();
  const r=S.en.filter(e=>e.hp>0&&e.radio>0).map(e=>e.radio);const dj_=S.dep&&S.dep.inf&&(S.dep.inf.av=='dentro'?'Il jet decolla tra '+Math.ceil(S.dep.dec):S.dep.inf.av=='fuga'?'Portano l’avvocato al jet':S.dep.inf.av=='imbarco'?'L’avvocato sta salendo sul jet':'');$('alarm').hidden=!(dj_||r.length||S.dep&&S.dep.ucc||S.reinf>0||S.pr>0||S.pt>0&&ricerca()>0||civ_().some(c=>c.tel>0));if(dj_)set($('alarm'),dj_);else if(r.length)set($('alarm'),'Chiama rinforzi: '+Math.ceil(Math.min(...r)));else if(S.dep&&S.dep.ucc)set($('alarm'),'Corrono a uccidere il contatto');else if(S.pt>0&&ricerca()>0&&ATTESA[ricerca()]<99)set($('alarm'),'Federali: fuoco tra '+Math.ceil(Math.max(0,ATTESA[ricerca()]-S.pt)));else if(civ_().some(c=>c.tel>0))set($('alarm'),'La vedetta chiama: '+Math.ceil(Math.max(...civ_().map(c=>c.tel))));else if(S.pr>0)set($('alarm'),'Federali tra '+Math.ceil(S.pr));else if(S.reinf>0)set($('alarm'),'Rinforzi tra '+Math.ceil(S.reinf))}
 function end(win){if(S.over)return;if(!S.tut)butta();const inc=win&&!S.tut?incassa():[];$('cl').hidden=false;menu();S.over=true;S.win=win;S.paused=true;if(win&&S.bag.length){for(const b of S.bag)INV[b]=(INV[b]||0)+1;try{localStorage.setItem('vicolo_inv',JSON.stringify(INV))}catch(_){}}tendina(false);const lost=S.ops.filter(o=>o.dead||(!win&&o.down)).length,m=Math.floor(S.t/60),s=String(Math.floor(S.t%60)).padStart(2,'0');
@@ -1333,7 +1322,7 @@ $('camp').onclick=()=>sheet();const fo=new ResizeObserver(()=>{if(!$('base').hid
 [0,1,2,3].forEach(i=>{$('tab'+i).addEventListener('click',()=>sheet(slot))});
 for(const c of CODES)$('code'+c).onclick=()=>goCode(c);
 $('play').onclick=()=>{if(started)setPause(!S.paused)};
-$('sync').onclick=()=>{if(S.syn>0){S.syn=0;return}const l=coppie_();if(!l.length)return;S.syn=5;setPause(false)};
+$('sync').onclick=()=>{const m=live().filter(o=>o.mark&&o.mark.seen&&canHit(o,o.mark));if(!m.length)return;S.synced=true;setPause(false);const pairs=m.map(o=>[o,o.mark]);for(const [o,e] of pairs){shoot(o,e,e.state!='combat'||prot(e,o)<1&&Math.random()<.8);o.cd=.6;o.mark=null}};
 $('all').onclick=()=>{menu();S.skill=null;S.grp=false;S.sel=[0,1,2,3]};
 $('look').onclick=()=>{if(sel().length){menu();S.skill=null;S.lookMode=!S.lookMode;S.aim=false}};
 $('low').onclick=()=>{const s=sel(),v=!s.every(o=>o.low);s.forEach(o=>o.low=v)};
@@ -1683,7 +1672,7 @@ $('mv2').onclick=()=>{if(giro_s)return;ZM=ZM==2?1:2;misuraMondo();centraMondo(sc
 /* a missione vinta: paga e borse finiscono sul conto */
 function incassa(){const id=Object.keys(MISSIONI).find(k=>MISSIONI[k]==MISSIONE),f=CAMPA.fatte[id]=CAMPA.fatte[id]||[0,0],p=S.contanti||0,b=borse_().filter(p=>p.preso).length*BORSA;f[S.night?1:0]++;if(id=='porto'&&S.dep&&S.dep.reg&&S.dep.reg.preso)CAMPA.ind={...CAMPA.ind,caserma:1};CAMPA.soldi+=p+b;let tg=CAMPA.taglia;if(tg&&!S.vitt)CAMPA.taglia--;salvaC();return[...(b?[['Dalle borse',euro(b)]]:[]),...(p?[['Contanti',euro(p)]]:[]),['Sul conto',euro(CAMPA.soldi)],...(tg||CAMPA.taglia?[['Taglia',(tg!=CAMPA.taglia?tg+' → ':'')+CAMPA.taglia+' su 5']]:[])]}
 /* di notte: tre uomini su dieci in meno, e al posto dei narcos molti sicari */
-const SIC=['s2','s4','s5'];function nottata(l){if(!NT())return l;const n=l.filter(e=>e.boss||e.ord||e.dmr||SIC.includes(e.k)||Math.random()>.25);for(const e of n)if(!SIC.includes(e.k)&&e.k!='boss'&&Math.random()<.5)rango(e,uno(SIC));return n}
+const SIC=['s2','s4','s5'];function nottata(l){if(!NT())return l;const n=l.filter(e=>e.boss||e.ord||e.dmr||SIC.includes(e.k)||Math.random()>.36);for(const e of n)if(!SIC.includes(e.k)&&e.k!='boss'&&Math.random()<.5)rango(e,uno(SIC));return n}
 /* ---------- salvataggio automatico: una sola missione in corso ----------
    Lo stato è un grafo (nemici, segnalati, porte…): ogni oggetto ha un numero, quelli fissi del gioco un nome */
 const SALV_V=1,SALV_K='vicolo_partita';let BASE_=null,SA=0,eraP=null,salvaErr='';
@@ -1849,6 +1838,6 @@ sfondi({f:'mv',s:'mw',b:'bordo-b'}).then(l=>{posaSfondi(l);return Promise.all(NA
 </script>
 <script>
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
-{const mia='f46851ff30',guarda=()=>{if(document.hidden)return;fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():mia).then(v=>{if(v.trim()!=mia&&!document.getElementById('base').hidden)location.reload()}).catch(()=>{})};addEventListener('visibilitychange',guarda);setInterval(guarda,60000)}
+{const mia='0c8aea2ad4',guarda=()=>{if(document.hidden)return;fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():mia).then(v=>{if(v.trim()!=mia&&!document.getElementById('base').hidden)location.reload()}).catch(()=>{})};addEventListener('visibilitychange',guarda);setInterval(guarda,60000)}
 </script></body>
 </html>
