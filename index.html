@@ -1874,14 +1874,14 @@ const APERTE_={caserma:['Mele marce','Qui dentro i federali sono tutti corrotti:
 SCOPERTE.push({id:'citta',k:'citta',da:'Tutte le piste portano qui: la città che Gutiérrez chiama sua.',q:()=>Object.keys(APERTE_).every(k=>fatta(k))});
 const novita_=()=>SCOPERTE.filter(s=>s.q()&&!(CAMPA.viste||[]).includes(s.id)),
  dubbio_=l=>l.k=='pista'&&!aperta('pista'),
- noto=l=>INIZIO_.includes(l.k)||SCOPERTE.some(s=>s.k==l.k&&(CAMPA.viste||[]).includes(s.id));
+ noto=l=>l.k=='miniera'||INIZIO_.includes(l.k)||SCOPERTE.some(s=>s.k==l.k&&(CAMPA.viste||[]).includes(s.id));
 /* campagne cominciate prima: sulla carta c'è già tutto quello che hanno trovato */
 if(!CAMPA.viste){CAMPA.viste=[];if(Object.keys(CAMPA.fatte).length){if(fatta('porto'))CAMPA.ind={caserma:1};CAMPA.viste=novita_().map(s=>s.id)}}
 /* i segni stanno su un foglio a parte: se ne mostra il riquadro del luogo */
 const RQ_={paese:[412,1224,548,1324],deposito:[678,794,844,968],porto:[212,1008,352,1114],valico:[640,94,762,176],pista:[924,258,1078,358],raffineria:[194,553,354,651],stazione:[646,488,756,586],miniera:[1126,603,1242,701],rancho:[1066,1013,1176,1110],missione:[806,1291,916,1389],caserma:[466,1389,576,1487],villa:[250,1667,376,1765],citta:[330,194,592,422],elioporto:[592,1117,690,1214]};
 function misuraSegni(){for(const l of LUOGHI){const [a,b,c,d]=RQ_[l.k],k=ZM/2,s=l.sg.style;s.left=a*k+'px';s.top=b*k+'px';s.width=(c-a)*k+'px';s.height=(d-b)*k+'px';s.backgroundSize=1440*k+'px '+1920*k+'px';s.backgroundPosition=-a*k+'px '+-b*k+'px';if(l.velo){const v=l.velo.style;v.left=a*k+'px';v.top=b*k+'px';v.width=(c-a)*k+'px';v.height=(d-b)*k+'px'}}}
 /* numeri nell'ordine in cui i luoghi sono stati scoperti */
-function numeri(){const o=[...INIZIO_];for(const id of CAMPA.viste||[]){const s=SCOPERTE.find(s=>s.id==id);if(s&&!o.includes(s.k))o.push(s.k)}for(const l of LUOGHI){const d=dubbio_(l),n=o.indexOf(l.k);const om=ombra_(l);l.e.hidden=!noto(l)&&!om||l.nuovo;l.sg.hidden=!noto(l)&&!om||d||!!l.nuovo;l.sg.style.opacity=om?.3:'';if(l.velo)l.velo.hidden=noto(l)&&!l.nuovo;l.e.lastChild.style.visibility=om?'hidden':'';if(om)l.e.setAttribute('aria-label','Luogo sconosciuto');else l.e.removeAttribute('aria-label');l.e.lastChild.textContent=d?'?  Chi è l’avvocato?':String(n+1).padStart(2,'0')+'  '+l.n}}
+function numeri(){const o=[...INIZIO_];for(const id of CAMPA.viste||[]){const s=SCOPERTE.find(s=>s.id==id);if(s&&!o.includes(s.k))o.push(s.k)}for(const l of LUOGHI){const d=dubbio_(l),n=o.indexOf(l.k);const om=ombra_(l);l.e.hidden=!noto(l)&&!om||l.nuovo;l.sg.hidden=!noto(l)&&!om||d||!!l.nuovo;l.sg.style.opacity=om?.3:'';if(l.velo)l.velo.hidden=noto(l)&&!l.nuovo;l.e.lastChild.style.visibility=om?'hidden':'';if(om)l.e.setAttribute('aria-label','Luogo sconosciuto');else l.e.removeAttribute('aria-label');l.e.lastChild.textContent=d?'?  Chi è l’avvocato?':(n<0?'':String(n+1).padStart(2,'0')+'  ')+l.n}}
 /* la penna: i pixel del segno compaiono seguendo i tratti */
 function tratti(l){const im=$('mm').querySelector('.sg-'+(NOTTE?'n':'g')),[a,b,c,d]=RQ_[l.k],w=c-a,h=d-b,cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,a,b,w,h,0,0,w,h);const D=x.getImageData(0,0,w,h),v=new Uint8Array(w*h),o=[];
  for(let s=0;s<w*h;s++){if(v[s]||!D.data[s*4+3])continue;const st=[s];v[s]=1;while(st.length){const i=st.pop();o.push(i);const X=i%w,Y=i/w|0;for(const [p,q] of [[0,-1],[-1,0],[0,1],[1,0],[1,1],[-1,1],[1,-1],[-1,-1]]){const P=X+p,Q=Y+q,j=Q*w+P;if(P<0||Q<0||P>=w||Q>=h||v[j]||!D.data[j*4+3])continue;v[j]=1;st.push(j)}}}
@@ -2130,6 +2130,6 @@ sfondi({f:'mv',s:'mw',b:'bordo-b'}).then(l=>{posaSfondi(l);return Promise.all(NA
 </script>
 <script>
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
-{const mia='f3072fb8a1',guarda=()=>{if(document.hidden)return;fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():mia).then(v=>{if(v.trim()!=mia&&!document.getElementById('base').hidden)location.reload()}).catch(()=>{})};addEventListener('visibilitychange',guarda);setInterval(guarda,60000)}
+{const mia='0f55df2737',guarda=()=>{if(document.hidden)return;fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():mia).then(v=>{if(v.trim()!=mia&&!document.getElementById('base').hidden)location.reload()}).catch(()=>{})};addEventListener('visibilitychange',guarda);setInterval(guarda,60000)}
 </script></body>
 </html>
